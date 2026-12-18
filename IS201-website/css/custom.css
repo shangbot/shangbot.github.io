@@ -24,3 +24,6 @@
 
 
 /* Thin line separating the page links from the résumé sections */ .nav-divider { border-top: 1px solid rgba(255, 255, 255, 0.25); margin-top: 0.75rem; padding-top: 0.75rem; }
+
+/* Crop the headshot into a circle */
+.img-profile { width: 10rem; height: 10rem; object-fit: cover; object-position: 55% 20%; }
