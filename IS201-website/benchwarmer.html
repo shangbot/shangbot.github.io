@@ -160,11 +160,11 @@
     <div class="league-pick">
       <button class="league on" data-league="nba">
         <div class="big display">🏀 NBA</div>
-        <div class="sub">MVPs, draft picks, franchises</div>
+        <div class="sub">Sixth Men, draft classes, 70-point games</div>
       </button>
       <button class="league" data-league="nfl">
         <div class="big display">🏈 NFL</div>
-        <div class="sub">Super Bowls, Heismans, QBs</div>
+        <div class="sub">2,000-yard rushers, coaches, relocations</div>
       </button>
     </div>
     <div class="modes">
@@ -228,53 +228,55 @@
 // =====================================================================
 const PROMPTS = {
   nba: [
-    { q: "Name an NBA MVP", note: "Regular season MVP, 1980 to 2025", a: [
-      ["LeBron James",1,"lebron","king james","bron"], ["Michael Jordan",1,"mj"],
-      ["Stephen Curry",1,"steph","steph curry"], ["Kobe Bryant",1,"kobe"],
-      ["Nikola Jokic",1,"jokic","joker"], ["Giannis Antetokounmpo",1,"giannis","greek freak"],
-      ["Kevin Durant",1,"kd"], ["Magic Johnson",1,"magic","earvin johnson"],
-      ["Larry Bird",1], ["Shaquille O'Neal",2,"shaq","shaquille oneal"],
-      ["Tim Duncan",2], ["James Harden",2], ["Russell Westbrook",2,"russ"],
-      ["Joel Embiid",2], ["Shai Gilgeous-Alexander",2,"sga","shai"],
-      ["Dirk Nowitzki",2,"dirk"], ["Kareem Abdul-Jabbar",2,"kareem"],
-      ["Allen Iverson",2,"ai","the answer"], ["Charles Barkley",2,"chuck"],
-      ["Derrick Rose",3,"d rose"], ["Steve Nash",3], ["Karl Malone",3,"the mailman"],
-      ["Hakeem Olajuwon",3,"hakeem","the dream"], ["Kevin Garnett",3,"kg"],
-      ["David Robinson",3,"the admiral"], ["Julius Erving",3,"dr j","doctor j"],
+    { q: "Name a 1st round pick from the 2003 NBA Draft", note: "All 29 first rounders count", a: [
+      ["LeBron James",1,"lebron"], ["Dwyane Wade",1,"d wade","dwayne wade"],
+      ["Carmelo Anthony",1,"melo","carmelo"], ["Chris Bosh",1,"bosh"],
+      ["Darko Milicic",2,"darko"], ["David West",2],
+      ["Kendrick Perkins",2,"perk"], ["Boris Diaw",2], ["Kirk Hinrich",2],
+      ["Chris Kaman",2], ["Leandro Barbosa",2], ["Josh Howard",3], ["T.J. Ford",3,"tj ford"],
+      ["Nick Collison",3], ["Luke Ridnour",3], ["Mickael Pietrus",3], ["Travis Outlaw",3],
+      ["Carlos Delfino",3], ["Mike Sweetney",4], ["Jarvis Hayes",4], ["Marcus Banks",4],
+      ["Reece Gaines",4], ["Troy Bell",4], ["Zarko Cabarkapa",4], ["Aleksandar Pavlovic",4],
+      ["Dahntay Jones",4], ["Zoran Planinic",4], ["Brian Cook",4], ["Ndudi Ebi",4]
+    ]},
+    { q: "Name a Utah Jazz All-Star", note: "Includes the New Orleans Jazz, through 2025", a: [
+      ["Karl Malone",1,"the mailman"], ["John Stockton",1,"stockton"],
+      ["Donovan Mitchell",1,"spida"], ["Rudy Gobert",2,"gobert"], ["Deron Williams",2,"d will"],
+      ["Gordon Hayward",2], ["Lauri Markkanen",2,"lauri"], ["Pete Maravich",2,"pistol pete"],
+      ["Carlos Boozer",3], ["Mike Conley",3], ["Adrian Dantley",3], ["Andrei Kirilenko",3,"ak47","ak 47"],
+      ["Mehmet Okur",4,"memo"], ["Jeff Hornacek",4], ["Mark Eaton",4],
+      ["Rickey Green",4], ["Truck Robinson",4,"leonard robinson"]
+    ]},
+    { q: "Name a player who won MVP and Finals MVP in the same season", note: "1980 to 2025", a: [
+      ["Michael Jordan",1,"mj"], ["LeBron James",1,"lebron"], ["Shaquille O'Neal",2,"shaq","shaquille oneal"],
+      ["Larry Bird",2], ["Tim Duncan",2], ["Magic Johnson",2,"magic"],
+      ["Shai Gilgeous-Alexander",3,"sga","shai"], ["Hakeem Olajuwon",3,"hakeem","the dream"],
       ["Moses Malone",4,"moses"]
     ]},
-    { q: "Name an NBA Finals MVP", note: "2000 to 2025", a: [
-      ["Shaquille O'Neal",1,"shaq","shaquille oneal"], ["Tim Duncan",1], ["Kobe Bryant",1,"kobe"],
-      ["LeBron James",1,"lebron","bron"], ["Stephen Curry",1,"steph"], ["Kevin Durant",1,"kd"],
-      ["Giannis Antetokounmpo",1,"giannis"], ["Nikola Jokic",1,"jokic","joker"],
-      ["Dirk Nowitzki",2,"dirk"], ["Kawhi Leonard",2,"kawhi"], ["Dwyane Wade",2,"d wade","dwayne wade"],
-      ["Shai Gilgeous-Alexander",2,"sga","shai"], ["Paul Pierce",2],
-      ["Tony Parker",3], ["Jaylen Brown",3], ["Chauncey Billups",4,"mr big shot"],
-      ["Andre Iguodala",4,"iggy"]
+    { q: "Name an NBA Sixth Man of the Year", note: "2000 to 2025", a: [
+      ["James Harden",1], ["Manu Ginobili",1,"manu"], ["Lou Williams",1,"sweet lou","lou"],
+      ["Jamal Crawford",1], ["Jordan Clarkson",2,"clarkson"], ["Tyler Herro",2,"herro"],
+      ["J.R. Smith",2,"jr smith"], ["Lamar Odom",2], ["Jason Terry",2,"jet"],
+      ["Montrezl Harrell",3,"trez"], ["Eric Gordon",3], ["Ben Gordon",3], ["Malcolm Brogdon",3],
+      ["Naz Reid",3], ["Payton Pritchard",3], ["Leandro Barbosa",3], ["Mike Miller",3],
+      ["Antawn Jamison",3], ["Bobby Jackson",4], ["Corliss Williamson",4],
+      ["Aaron McKie",4], ["Rodney Rogers",4]
     ]},
-    { q: "Name a #1 overall NBA draft pick", note: "2000 to 2025 drafts", a: [
-      ["LeBron James",1,"lebron"], ["Victor Wembanyama",1,"wemby"], ["Zion Williamson",1,"zion"],
-      ["Anthony Davis",2,"ad"], ["Kyrie Irving",2,"kyrie"], ["Derrick Rose",2,"d rose"],
-      ["Cooper Flagg",2], ["Yao Ming",2,"yao"], ["Dwight Howard",2], ["Blake Griffin",2],
-      ["John Wall",2], ["Anthony Edwards",2,"ant","ant man"],
-      ["Karl-Anthony Towns",3,"kat","karl anthony towns"], ["Andrew Wiggins",3],
-      ["Ben Simmons",3], ["Cade Cunningham",3,"cade"], ["Paolo Banchero",3,"paolo"],
-      ["Deandre Ayton",3], ["Markelle Fultz",3], ["Greg Oden",3],
-      ["Anthony Bennett",4], ["Andrea Bargnani",4], ["Andrew Bogut",4],
-      ["Kwame Brown",4], ["Kenyon Martin",4], ["Zaccharie Risacher",4,"zaccharie"]
+    { q: "Name an NBA Most Improved Player", note: "2000 to 2025", a: [
+      ["Giannis Antetokounmpo",1,"giannis"], ["Paul George",1,"pg13"], ["Jimmy Butler",1,"jimmy buckets"],
+      ["Tracy McGrady",1,"t mac","tmac"], ["Ja Morant",2,"ja"], ["Kevin Love",2],
+      ["Pascal Siakam",2,"spicy p"], ["Julius Randle",2], ["Tyrese Maxey",2,"maxey"],
+      ["Lauri Markkanen",2,"lauri"], ["Victor Oladipo",2,"dipo"], ["Brandon Ingram",2,"bi"],
+      ["Gilbert Arenas",2,"agent zero"], ["Jermaine O'Neal",3,"jermaine oneal"], ["Zach Randolph",3,"z bo"],
+      ["Goran Dragic",3,"the dragon"], ["CJ McCollum",3], ["Monta Ellis",3], ["Hedo Turkoglu",3,"hedo"],
+      ["Jalen Rose",3], ["Dyson Daniels",3], ["Danny Granger",4], ["Boris Diaw",4],
+      ["Ryan Anderson",4], ["Aaron Brooks",4], ["Bobby Simmons",4]
     ]},
-    { q: "Name an NBA Rookie of the Year", note: "2000 to 2025", a: [
-      ["LeBron James",1,"lebron"], ["Kevin Durant",1,"kd"], ["Luka Doncic",1,"luka"],
-      ["Victor Wembanyama",1,"wemby"], ["Derrick Rose",2,"d rose"], ["Blake Griffin",2],
-      ["Kyrie Irving",2,"kyrie"], ["Damian Lillard",2,"dame"], ["Ja Morant",2,"ja"],
-      ["LaMelo Ball",2,"lamelo"], ["Chris Paul",2,"cp3"],
-      ["Ben Simmons",3], ["Karl-Anthony Towns",3,"kat","karl anthony towns"],
-      ["Andrew Wiggins",3], ["Paolo Banchero",3,"paolo"], ["Pau Gasol",3,"pau"],
-      ["Amar'e Stoudemire",3,"amare","amare stoudemire"], ["Tyreke Evans",3],
-      ["Brandon Roy",3], ["Scottie Barnes",3], ["Stephon Castle",3],
-      ["Elton Brand",4], ["Steve Francis",4,"stevie franchise"], ["Mike Miller",4],
-      ["Emeka Okafor",4], ["Michael Carter-Williams",4,"mcw","michael carter williams"],
-      ["Malcolm Brogdon",4]
+    { q: "Name a player who scored 70+ points in an NBA game", note: "Any era, through 2024-25", a: [
+      ["Kobe Bryant",1,"kobe"], ["Wilt Chamberlain",1,"wilt"], ["Luka Doncic",2,"luka"],
+      ["Devin Booker",2,"book"], ["Damian Lillard",2,"dame"], ["Joel Embiid",2],
+      ["Donovan Mitchell",3,"spida"], ["David Robinson",3,"the admiral"],
+      ["Elgin Baylor",4], ["David Thompson",4,"skywalker"]
     ]},
     { q: "Name an NBA Defensive Player of the Year", note: "2000 to 2025", a: [
       ["Giannis Antetokounmpo",1,"giannis"], ["Kawhi Leonard",1,"kawhi"],
@@ -286,58 +288,51 @@ const PROMPTS = {
       ["Dikembe Mutombo",3,"mutombo","deke"], ["Alonzo Mourning",3,"zo"],
       ["Marcus Camby",4]
     ]},
-    { q: "Name a player with 30,000+ career NBA points", note: "Through the 2024-25 season", a: [
-      ["LeBron James",1,"lebron"], ["Kareem Abdul-Jabbar",1,"kareem"],
-      ["Michael Jordan",1,"mj"], ["Kobe Bryant",1,"kobe"], ["Kevin Durant",2,"kd"],
-      ["Dirk Nowitzki",2,"dirk"], ["Karl Malone",3,"the mailman"],
-      ["Wilt Chamberlain",3,"wilt"]
-    ]},
     { q: "Name an NBA team that has never won a title", note: "Current franchises, through the 2025 Finals", a: [
       ["Utah Jazz",1], ["Phoenix Suns",1], ["Los Angeles Clippers",1,"la clippers","lac"],
       ["Brooklyn Nets",2,"new jersey nets"], ["Indiana Pacers",2], ["Orlando Magic",2],
       ["Minnesota Timberwolves",2,"wolves","t wolves"], ["Memphis Grizzlies",3,"grizz"],
       ["New Orleans Pelicans",3,"pels"], ["Charlotte Hornets",3]
-    ]},
-    { q: "Name a current NBA team", note: "Any of the 30", a: [
-      ["Los Angeles Lakers",1], ["Boston Celtics",1], ["Golden State Warriors",1,"dubs"],
-      ["Chicago Bulls",1], ["New York Knicks",1], ["Miami Heat",1],
-      ["Dallas Mavericks",2,"mavs"], ["San Antonio Spurs",2], ["Denver Nuggets",2],
-      ["Milwaukee Bucks",2], ["Philadelphia 76ers",2,"sixers","76ers"], ["Phoenix Suns",2],
-      ["Oklahoma City Thunder",2,"okc"], ["Cleveland Cavaliers",2,"cavs"],
-      ["Brooklyn Nets",2], ["Houston Rockets",2], ["Los Angeles Clippers",2,"lac"],
-      ["Toronto Raptors",3], ["Utah Jazz",3], ["Portland Trail Blazers",3,"blazers","trail blazers"],
-      ["Minnesota Timberwolves",3,"wolves"], ["Indiana Pacers",3], ["Atlanta Hawks",3],
-      ["Orlando Magic",3], ["Sacramento Kings",3], ["Detroit Pistons",3],
-      ["Memphis Grizzlies",3], ["New Orleans Pelicans",4], ["Charlotte Hornets",4],
-      ["Washington Wizards",4]
     ]}
   ],
   nfl: [
-    { q: "Name a Super Bowl MVP", note: "Super Bowl XXXV (2001) to LIX (2025)", a: [
-      ["Tom Brady",1,"brady","tb12"], ["Patrick Mahomes",1,"mahomes"],
-      ["Peyton Manning",1,"peyton"], ["Aaron Rodgers",1], ["Eli Manning",2,"eli"],
-      ["Drew Brees",2], ["Ray Lewis",2], ["Jalen Hurts",2], ["Von Miller",2],
-      ["Cooper Kupp",2,"kupp"], ["Joe Flacco",3], ["Nick Foles",3], ["Julian Edelman",3],
-      ["Hines Ward",3], ["Santonio Holmes",3], ["Deion Branch",4],
-      ["Dexter Jackson",4], ["Malcolm Smith",4]
+    { q: "Name a player who rushed for 2,000 yards in a season", note: "Through the 2024 season", a: [
+      ["Adrian Peterson",1,"ap","all day"], ["Barry Sanders",1], ["Derrick Henry",1,"king henry"],
+      ["Saquon Barkley",1,"saquon"], ["Eric Dickerson",2], ["Terrell Davis",2,"td"],
+      ["O.J. Simpson",2,"oj simpson","the juice"], ["Chris Johnson",3,"cj2k"], ["Jamal Lewis",4]
     ]},
-    { q: "Name an NFL MVP", note: "AP MVP, 2000 to 2024 seasons", a: [
+    { q: "Name a QB who threw for 5,000 yards in a season", note: "Through the 2024 season", a: [
       ["Tom Brady",1,"brady"], ["Patrick Mahomes",1,"mahomes"], ["Peyton Manning",1,"peyton"],
-      ["Aaron Rodgers",1], ["Lamar Jackson",1,"lamar"], ["Josh Allen",2],
-      ["Cam Newton",2,"cam","superman"], ["Adrian Peterson",2,"ap","all day"],
-      ["LaDainian Tomlinson",2,"lt","ladainian"], ["Matt Ryan",3,"matty ice"],
-      ["Shaun Alexander",3], ["Marshall Faulk",3], ["Kurt Warner",3],
-      ["Rich Gannon",4], ["Steve McNair",4,"air mcnair"]
+      ["Drew Brees",1,"brees"], ["Dan Marino",2,"marino"], ["Matthew Stafford",2],
+      ["Justin Herbert",2,"herbert"], ["Ben Roethlisberger",3,"big ben","roethlisberger"],
+      ["Jameis Winston",4,"jameis"]
     ]},
-    { q: "Name a #1 overall NFL draft pick", note: "2000 to 2025 drafts", a: [
-      ["Eli Manning",1,"eli"], ["Cam Newton",1], ["Andrew Luck",1], ["Joe Burrow",1,"burrow"],
-      ["Trevor Lawrence",1], ["Caleb Williams",2,"caleb"], ["Matthew Stafford",2],
-      ["Baker Mayfield",2,"baker"], ["Kyler Murray",2,"kyler"], ["Michael Vick",2,"vick"],
-      ["Myles Garrett",2], ["Jared Goff",2], ["Bryce Young",2],
-      ["Carson Palmer",3], ["Jameis Winston",3,"jameis"], ["Sam Bradford",3],
-      ["Alex Smith",3], ["JaMarcus Russell",3,"jamarcus"], ["Jadeveon Clowney",3,"clowney"],
-      ["Cam Ward",3], ["Mario Williams",4], ["Travon Walker",4], ["Eric Fisher",4],
-      ["Jake Long",4], ["David Carr",4], ["Courtney Brown",4]
+    { q: "Name a non-quarterback who won Super Bowl MVP", note: "Any Super Bowl, through LIX", a: [
+      ["Jerry Rice",1], ["Ray Lewis",1], ["Von Miller",1], ["Emmitt Smith",1],
+      ["Julian Edelman",2], ["Cooper Kupp",2,"kupp"], ["Terrell Davis",2,"td"],
+      ["Marcus Allen",2], ["Franco Harris",2], ["Lynn Swann",2], ["Hines Ward",2],
+      ["Desmond Howard",3], ["Santonio Holmes",3], ["John Riggins",3,"riggo"],
+      ["Larry Csonka",3,"zonk"], ["Richard Dent",3], ["Deion Branch",3],
+      ["Malcolm Smith",4], ["Dexter Jackson",4], ["Larry Brown",4], ["Ottis Anderson",4,"oj anderson"],
+      ["Fred Biletnikoff",4], ["Jake Scott",4], ["Chuck Howley",4],
+      ["Harvey Martin",4], ["Randy White",4]
+    ]},
+    { q: "Name a head coach who won a Super Bowl", note: "Super Bowl XXXV (2001) to LIX (2025)", a: [
+      ["Bill Belichick",1,"belichick","hoodie"], ["Andy Reid",1,"big red"], ["Sean McVay",2,"mcvay"],
+      ["Mike Tomlin",2], ["Sean Payton",2], ["Pete Carroll",2], ["John Harbaugh",2],
+      ["Tony Dungy",2], ["Bill Cowher",2], ["Tom Coughlin",2], ["Nick Sirianni",3],
+      ["Mike McCarthy",3], ["Bruce Arians",3], ["Jon Gruden",3,"chucky"],
+      ["Doug Pederson",3], ["Brian Billick",4], ["Gary Kubiak",4]
+    ]},
+    { q: "Name an NFL franchise that changed cities after 1980", note: "Name the team as it is today", a: [
+      ["Las Vegas Raiders",1,"raiders","oakland raiders","los angeles raiders"],
+      ["Los Angeles Rams",1,"rams","st louis rams"], ["Los Angeles Chargers",2,"chargers","san diego chargers"],
+      ["Indianapolis Colts",2,"colts","baltimore colts"], ["Tennessee Titans",3,"titans","houston oilers","oilers"],
+      ["Baltimore Ravens",3,"ravens"], ["Arizona Cardinals",3,"cardinals","st louis cardinals","phoenix cardinals"]
+    ]},
+    { q: "Name a QB picked in the 1st round of the 2018 NFL Draft", note: "5 of them", a: [
+      ["Josh Allen",1,"allen"], ["Lamar Jackson",1,"lamar"], ["Baker Mayfield",2,"baker"],
+      ["Sam Darnold",3,"darnold"], ["Josh Rosen",4,"rosen"]
     ]},
     { q: "Name a Heisman Trophy winner", note: "2000 to 2024", a: [
       ["Tim Tebow",1,"tebow"], ["Cam Newton",1], ["Lamar Jackson",1,"lamar"],
@@ -350,42 +345,11 @@ const PROMPTS = {
       ["Sam Bradford",3], ["Troy Smith",4], ["Jason White",4], ["Eric Crouch",4],
       ["Chris Weinke",4]
     ]},
-    { q: "Name a QB who started and won a Super Bowl", note: "Super Bowl XXXV to LIX", a: [
-      ["Tom Brady",1,"brady"], ["Patrick Mahomes",1,"mahomes"], ["Peyton Manning",1,"peyton"],
-      ["Aaron Rodgers",1], ["Ben Roethlisberger",2,"big ben","roethlisberger"],
-      ["Eli Manning",2,"eli"], ["Drew Brees",2], ["Russell Wilson",2,"russ"],
-      ["Jalen Hurts",2], ["Matthew Stafford",2], ["Joe Flacco",3], ["Nick Foles",3],
-      ["Brad Johnson",4], ["Trent Dilfer",4]
-    ]},
-    { q: "Name an NFL team that has won a Super Bowl", note: "Through Super Bowl LIX", a: [
-      ["New England Patriots",1,"pats"], ["Pittsburgh Steelers",1], ["Dallas Cowboys",1],
-      ["San Francisco 49ers",1,"niners","49ers","sf"], ["Kansas City Chiefs",1,"kc"],
-      ["Green Bay Packers",1,"pack"], ["Philadelphia Eagles",2,"birds"],
-      ["New York Giants",2,"big blue"], ["Denver Broncos",2], ["Seattle Seahawks",2,"hawks"],
-      ["Baltimore Ravens",2], ["Los Angeles Rams",2,"st louis rams"],
-      ["Tampa Bay Buccaneers",2,"bucs","tampa"], ["Las Vegas Raiders",3,"oakland raiders"],
-      ["Miami Dolphins",3,"fins"], ["Indianapolis Colts",3], ["New Orleans Saints",3],
-      ["Chicago Bears",3], ["Washington Commanders",3,"washington","commies"],
-      ["New York Jets",4]
-    ]},
     { q: "Name an NFL team that has never won a Super Bowl", note: "Through Super Bowl LIX", a: [
       ["Buffalo Bills",1], ["Minnesota Vikings",1,"vikes"], ["Detroit Lions",1],
       ["Cleveland Browns",2], ["Cincinnati Bengals",2], ["Los Angeles Chargers",2,"bolts"],
       ["Atlanta Falcons",2], ["Carolina Panthers",3], ["Arizona Cardinals",3],
       ["Tennessee Titans",3], ["Jacksonville Jaguars",4,"jags"], ["Houston Texans",4]
-    ]},
-    { q: "Name a current NFL team", note: "Any of the 32", a: [
-      ["Dallas Cowboys",1], ["New England Patriots",1,"pats"], ["Kansas City Chiefs",1,"kc"],
-      ["Green Bay Packers",1], ["Pittsburgh Steelers",1], ["San Francisco 49ers",1,"niners","49ers"],
-      ["Philadelphia Eagles",1], ["New York Giants",2], ["Chicago Bears",2],
-      ["Las Vegas Raiders",2], ["Denver Broncos",2], ["Seattle Seahawks",2],
-      ["Baltimore Ravens",2], ["Buffalo Bills",2], ["Miami Dolphins",2], ["Detroit Lions",2],
-      ["New York Jets",3], ["Los Angeles Rams",3], ["Minnesota Vikings",3],
-      ["Tampa Bay Buccaneers",3,"bucs"], ["New Orleans Saints",3], ["Cincinnati Bengals",3],
-      ["Cleveland Browns",3], ["Indianapolis Colts",3], ["Los Angeles Chargers",3],
-      ["Washington Commanders",3], ["Atlanta Falcons",3], ["Arizona Cardinals",4],
-      ["Carolina Panthers",4], ["Tennessee Titans",4], ["Jacksonville Jaguars",4,"jags"],
-      ["Houston Texans",4]
     ]}
   ]
 };
