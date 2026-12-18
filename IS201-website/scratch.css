@@ -434,3 +434,7 @@ tableau-viz {
   .trip { flex-direction: column; }
   .trip-photo { flex-basis: auto; width: 100%; }
 }
+
+/* Show the list numbers next to each place name */
+.trips { list-style: none; padding-left: 0; }
+.trips .place::before { content: counter(list-item) ". "; }
