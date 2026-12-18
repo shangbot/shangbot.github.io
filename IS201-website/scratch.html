@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where in the World | Luke Sloan</title>
+  <!-- REQUIREMENT: link to my own stylesheet written from scratch -->
+  <link rel="stylesheet" href="scratch.css">
+</head>
+<body>
+
+  <!-- DIV 1: top navigation bar -->
+  <div class="topbar" id="top">
+    <a class="brand" href="index.html">Luke Sloan</a>
+    <div class="topbar-links">
+      <!-- REQUIREMENT: navigation back to the professional pages -->
+      <a href="index.html">Résumé</a>
+      <!-- REQUIREMENT: link to the AI web app -->
+      <a href="benchwarmer.html">Benchwarmer Game</a>
+    </div>
+  </div>
+
+  <!-- DIV 2: page header -->
+  <div class="hero">
+    <!-- REQUIREMENT: image that is not from the theme -->
+    <img class="banner" src="images/stamps.png" alt="Passport stamps from places I have visited">
+    <h1>Where in the World?</h1>
+    <p class="subtitle">
+      I have been to <strong id="heroCount">54</strong> countries and territories.
+      Click the map to track yours and see how we compare.
+    </p>
+  </div>
+
+  <!-- DIV 3: table of contents -->
+  <div class="toc">
+    <!-- REQUIREMENT: on-page anchors (each link jumps to a section below) -->
+    <a href="#tracker">The Tracker</a>
+    <a href="#trips">Favorite Trips</a>
+    <a href="#video">Kyrgyzstan Video</a>
+    <a href="#tourism">World Tourism Data</a>
+  </div>
+
+  <!-- DIV 4: main content -->
+  <div class="content">
+
+    <!-- The interactive tracker -->
+    <div class="card" id="tracker">
+      <h2>The Tracker</h2>
+      <p class="hint">Click any country to mark that you have been there. Your picks are
+        saved in your browser, so they will still be here next time you visit.</p>
+
+      <div class="controls">
+        <div class="toggles">
+          <label><input type="checkbox" id="showLuke" checked> Show Luke's countries</label>
+          <label><input type="checkbox" id="showYou" checked> Show my countries</label>
+        </div>
+        <div class="search">
+          <input id="searchBox" list="countryList" placeholder="Type a country to add it...">
+          <datalist id="countryList"></datalist>
+          <button id="addBtn">Add</button>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <svg id="map" aria-label="World map"></svg>
+        <div class="zoom">
+          <button id="zoomIn" title="Zoom in">+</button>
+          <button id="zoomOut" title="Zoom out">&minus;</button>
+          <button id="zoomReset" title="Reset view">&#8634;</button>
+        </div>
+        <div class="tooltip" id="tooltip"></div>
+      </div>
+
+      <div class="legend">
+        <span><i class="sw luke"></i>Only Luke</span>
+        <span><i class="sw you"></i>Only you</span>
+        <span><i class="sw both"></i>Both of us</span>
+        <span><i class="sw none"></i>Not yet</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="num" id="sLuke">0</div><div class="lbl">Luke</div></div>
+        <div class="stat"><div class="num" id="sYou">0</div><div class="lbl">You</div></div>
+        <div class="stat"><div class="num" id="sBoth">0</div><div class="lbl">In common</div></div>
+        <div class="stat"><div class="num" id="sPct">0%</div><div class="lbl">Of the world (you)</div></div>
+      </div>
+
+      <h3>Your progress by continent</h3>
+      <p class="hint">Orange bar = you. Blue line = where Luke is.</p>
+      <div id="continentBars" class="bars"></div>
+
+      <div class="your-list">
+        <h3>Your countries <button id="clearBtn" class="link-btn">Clear all</button></h3>
+        <p id="youList" class="chips"></p>
+      </div>
+    </div>
+
+    <!-- Favorite trips -->
+    <div class="card" id="trips">
+      <h2>A Few Favorite Trips</h2>
+      <!-- REQUIREMENT: unordered list embedded in an ordered list -->
+      <ol class="trips">
+        <li>
+          <span class="place">Kyrgyzstan</span>
+          <ul>
+            <li>Two week bikepacking trip through the Tien Shan mountains</li>
+            <li>More than 200 miles on the bike</li>
+            <li>Mountain passes above 10,000 feet</li>
+          </ul>
+        </li>
+        <li>
+          <span class="place">China and Taiwan</span>
+          <ul>
+            <li>Two years living in Shanghai</li>
+            <li>A semester at National Taiwan Normal University in Taipei</li>
+            <li>Where I learned Mandarin</li>
+          </ul>
+        </li>
+        <li>
+          <span class="place">Canada</span>
+          <ul>
+            <li>Two years serving a Mandarin speaking mission in Toronto</li>
+            <li>Taught English classes to the local Chinese community</li>
+          </ul>
+        </li>
+        <li>
+          <span class="place">London, England</span>
+          <ul>
+            <li>Summer analyst at Portfolio Advisors (now Future Standard)</li>
+            <li>Worked on the GP-Led Solutions team</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Video -->
+    <div class="card" id="video">
+      <h2>Bikepacking the Tien Shan</h2>
+      <p>This short film shows the same Tien Shan mountains I rode through on my
+        Kyrgyzstan bikepacking trip.</p>
+      <!-- REQUIREMENT: embedded YouTube video (works once hosted online) -->
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/EzQpsjMlwIA"
+                title="Spring in the Tian Shan Mountains, a bikepacking film from Kyrgyzstan"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media;
+                       gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+      </div>
+      <p class="credit">Film by Alan Danby on YouTube.</p>
+    </div>
+
+    <!-- Tableau -->
+    <div class="card" id="tourism">
+      <h2>Where the World Travels</h2>
+      <p>Which regions earn the most from tourists? Use the filters on the right to pick a
+        region or a range of years, and hover over any box for details.</p>
+      <!-- REQUIREMENT: live, interactive embedded Tableau graph -->
+      <script type="module"
+        src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js">
+      </script>
+      <div class="tableau-wrap">
+        <tableau-viz id="tourismViz"
+          src="https://public.tableau.com/views/10_0InternationalTourism/InternationalTourism"
+          toolbar="bottom" hide-tabs>
+        </tableau-viz>
+      </div>
+      <p class="credit">Visualization from Tableau Public.</p>
+    </div>
+
+  </div>
+
+  <!-- DIV 5: footer -->
+  <div class="footer">
+    <p>The world is big. Go see it.</p>
+    <a href="#top">Back to top &uarr;</a>
+    <a href="index.html">Back to my résumé</a>
+    <a href="benchwarmer.html">Play Benchwarmer</a>
+  </div>
+
+  <!-- Map libraries and data (stored in this repo) -->
+  <script src="lib/d3.min.js"></script>
+  <script src="lib/topojson-client.min.js"></script>
+  <script src="data/world.js"></script>
+  <script src="data/continents.js"></script>
+  <script src="tracker.js"></script>
+</body>
+</html>

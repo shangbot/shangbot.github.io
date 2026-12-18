@@ -1,0 +1,23 @@
+/* Custom CSS 1: my tweaks on top of the Bootstrap Resume theme */
+
+/* Bullet points under each job */
+.job-points {
+  padding-left: 1.1rem;
+  margin-bottom: 0;
+}
+
+.job-points li {
+  margin-bottom: 0.4rem;
+}
+
+/* Small grey line describing each firm */
+.firm-note {
+  color: #6c757d;
+  font-style: italic;
+  margin-bottom: 0.6rem;
+}
+
+/* Profile picture border in BYU navy */
+.img-profile {
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
